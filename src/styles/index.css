@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111111;
+  --ink-deep: #090909;
+  --graphite: #1a1a1a;
+  --graphite-line: rgba(255, 255, 255, 0.14);
+  --paper: #eceae7;
+  --paper-bright: #f6f5f2;
+  --white: #ffffff;
+  --silver: #a1a1a1;
+  --silver-soft: #d4d4d4;
+  --muted-paper: #494949;
+}
+
+@layer base {
+  html {
+    background-color: var(--ink-deep);
+    color: var(--white);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--ink-deep);
+    color: var(--white);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+  }
+
+  .on-paper :focus-visible {
+    outline-color: var(--ink);
+  }
+}
+
+/* Font utility roles matching Shreyas's reference PDF */
+.font-poster {
+  font-family: 'Six Caps', 'Anton', Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.font-display {
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 0.94;
+}
+
+.font-script {
+  font-family: 'Permanent Marker', cursive;
+}
+
+.font-tc {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial paper & film grain (pure CSS, zero layout cost) */
+.film-grain {
+  position: relative;
+}
+.film-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.72) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+  z-index: 4;
+}
+
+.paper-grain {
+  position: relative;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.78) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+  z-index: 4;
+}
+
+/* Realistic translucent scotch tape matching the PDF */
+.scotch-tape {
+  position: absolute;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(235, 235, 235, 0.12) 38%,
+    rgba(255, 255, 255, 0.36) 52%,
+    rgba(210, 210, 210, 0.10) 76%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.34), inset 0 0 12px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+.scotch-tape-light {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.70) 0%,
+    rgba(230, 230, 230, 0.38) 40%,
+    rgba(255, 255, 255, 0.76) 56%,
+    rgba(215, 215, 215, 0.30) 82%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* Tactile media card frame */
+.reel-frame {
+  position: relative;
+  overflow: hidden;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.58);
+  transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.28s ease,
+    box-shadow 0.42s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.reel-frame img {
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), filter 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reel-frame:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 32px 68px rgba(0, 0, 0, 0.74);
+  }
+  .reel-frame:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.reel-frame[data-active='true'] {
+  border-color: rgba(236, 234, 231, 0.88);
+  box-shadow: 0 34px 72px rgba(0, 0, 0, 0.82);
+}
+.reel-frame[data-active='true'] img {
+  transform: scale(1.04);
+}
+
+/* Film corner viewfinder brackets on reel cards */
+.viewfinder-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+}
+.reel-frame:hover .viewfinder-corner,
+.reel-frame[data-active='true'] .viewfinder-corner,
+.reel-frame:focus-visible .viewfinder-corner {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Tactile button press */
+.btn-tactile {
+  touch-action: manipulation;
+  transition: transform 0.14s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn-tactile:active {
+  transform: scale(0.96);
+}
+
+/* Live REC indicator pulse */
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.28; }
+}
+.rec-dot {
+  animation: rec-pulse 1.8s ease-in-out infinite;
+}
+
+/* Subtle horizontal shutter flash when user triggers the Razor tool */
+@keyframes razor-flash {
+  0% { opacity: 0; transform: scaleX(0.05); }
+  22% { opacity: 0.92; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+.razor-line-active {
+  animation: razor-flash 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Film sprocket perforation strip for the showcase drawer */
+.sprocket-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 18px,
+    rgba(236, 234, 231, 0.18) 18px 28px,
+    transparent 28px 46px
+  );
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Scrollbar subtlety */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Modal dialog entry */
+@keyframes monitor-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.monitor-enter {
+  animation: monitor-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.backdrop-enter {
+  animation: backdrop-in 0.22s ease-out forwards;
+}
+
+/* Marquee slow reel ticker (paused offscreen or on reduce-motion) */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.services-ticker-track {
+  animation: ticker-scroll 26s linear infinite;
+}
+.services-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Honor reduced motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot,
+  .services-ticker-track {
+    animation-play-state: paused;
+  }
+  .reel-frame,
+  .reel-frame img,
+  .viewfinder-corner,
+  .btn-tactile {
+    transition-duration: 0.01ms !important;
+  }
+}

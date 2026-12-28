@@ -1,0 +1,30 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+tsconfig.tsbuildinfo
+
+# Secrets & recovery files (NEVER commit)
+vercel-recovery-codes-*.txt
+*.recovery*
+.env
+.env.*
+!.env.example
+
+# Vercel local state
+.vercel/
+
+# Local reference archive & duplicate root PDFs
+# (Served copies live inside public/downloads/)
+archive/
+/Shreyas_A_Jain_Video_Editor_Resume.pdf
+/Shreyas_A_Jain_Video_Editor_ATS_Resume.pdf
+/Shreyas_A_Jain_Creative_Video_Editor_Portfolio.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
