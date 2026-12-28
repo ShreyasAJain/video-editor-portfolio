@@ -1,5 +1,7 @@
 # Shreyas A Jain — Video Editor Portfolio
 
+**Live Site:** https://cam-dotexe.vercel.app
+
 Portfolio website for **Shreyas A Jain (`@cam.dotexe`)** — Video Editor & Visual Storyteller specializing in cinematic reels, short-form storytelling, and mobile-first edits.
 
 Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **GSAP + ScrollTrigger**, and **Lenis** smooth scroll.
