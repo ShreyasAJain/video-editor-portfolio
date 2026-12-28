@@ -42,7 +42,7 @@ export const PROFILE = {
   instagramUrl: 'https://www.instagram.com/cam.dotexe/',
   linkedinUrl: 'https://www.linkedin.com/in/shreyas-jain-9a53002ab',
   githubUrl: 'https://github.com/ShreyasAJain',
-  portfolioUrl: 'https://saj910.vercel.app/',
+  portfolioUrl: 'https://cam-dotexe.vercel.app/',
   phoneDisplay: '+91-8618029809',
   phoneHref: 'tel:+918618029809',
   email: 'shreyasajain415@gmail.com',

@@ -156,7 +156,7 @@ export const ContactFooter: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-block text-[17px] sm:text-[19px] font-extrabold tracking-[0.14em] uppercase text-[#111111] border-b-2 border-[#111111] pb-1 mb-2 hover:opacity-75 transition-opacity"
             >
-              saj910.vercel.app
+              cam-dotexe.vercel.app
             </a>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[#4d4d4d]">
               {PROFILE.location} · Freelance &amp; Creator Collaborations
