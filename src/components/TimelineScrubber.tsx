@@ -55,7 +55,7 @@ export const TimelineScrubber: React.FC<TimelineScrubberProps> = ({
 
   return (
     <div
-      className="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
+      className="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pb-[env(safe-area-inset-bottom)] pointer-events-none"
       aria-label="Portfolio timeline scrubber"
     >
       <div

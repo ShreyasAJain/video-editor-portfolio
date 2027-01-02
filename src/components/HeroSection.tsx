@@ -20,7 +20,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="cover"
-      className="film-grain relative min-h-[100svh] flex flex-col justify-between overflow-x-clip bg-[radial-gradient(circle_at_60%_42%,#1b1b1b_0%,#101010_58%,#090909_100%)] pt-20 pb-20 sm:pb-24 px-5 sm:px-8"
+      className="film-grain relative min-h-[100svh] flex flex-col justify-between overflow-x-clip bg-[linear-gradient(180deg,transparent_62%,#111111_100%),radial-gradient(circle_at_60%_42%,#1b1b1b_0%,#101010_58%,#090909_100%)] pt-20 pb-20 sm:pb-24 px-5 sm:px-8"
     >
       {/* Main composition container */}
       <div className="relative flex-1 flex items-center justify-center max-w-[1400px] w-full mx-auto py-8 sm:py-12">
@@ -98,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Giant ultra-condensed PORTFOLIO */}
             <div className="relative w-full flex justify-center items-center select-none">
-              <h1 className="hero-wordmark font-poster text-white leading-[0.82] tracking-[0.02em] text-[clamp(7.2rem,24vw,27rem)] scale-y-[0.96] text-center">
+              <h1 className="hero-wordmark font-poster text-white leading-[0.82] tracking-[0.02em] text-[clamp(5.6rem,23.5vw,27rem)] scale-y-[0.96] text-center">
                 PORTFOLIO
               </h1>
 
@@ -121,7 +121,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Circular film-clapper sticker overlapping top-right */}
-            <div className="hero-sticker absolute -top-2 sm:-top-6 right-0 sm:-right-2 lg:-right-6 xl:-right-16 w-[92px] h-[92px] sm:w-[132px] sm:h-[132px] lg:w-[158px] lg:h-[158px] rotate-[9deg] drop-shadow-[0_16px_34px_rgba(0,0,0,0.66)] z-30">
+            <div className="hero-sticker absolute -top-1 sm:-top-6 right-1 sm:-right-2 lg:-right-6 xl:-right-16 w-[74px] h-[74px] sm:w-[132px] sm:h-[132px] lg:w-[158px] lg:h-[158px] rotate-[9deg] drop-shadow-[0_16px_34px_rgba(0,0,0,0.66)] z-30">
               <ClapperSticker armRef={clapperArmRef} />
             </div>
           </div>
@@ -156,6 +156,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="font-light text-[2.4rem] sm:text-[3.4rem] leading-none tracking-[0.02em] text-white/92 select-none">
               {PROFILE.year}
             </div>
+          </div>
+
+          {/* Mobile & tablet compact interactive editor toolbar (all 8 tools usable on phones) */}
+          <div
+            className="flex lg:hidden mt-6 items-center justify-center gap-1 rounded-full border border-white/16 bg-white/[0.05] backdrop-blur-md px-2 py-1.5 max-w-full shadow-[0_12px_28px_rgba(0,0,0,0.5)] z-20"
+            role="toolbar"
+            aria-label="Mobile editor toolbar"
+            data-editor-ui="true"
+          >
+            {EDITOR_TOOLS.map((tool) => {
+              const isSelected = activeTool === tool.id
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  title={tool.label}
+                  aria-label={tool.label}
+                  aria-pressed={isSelected}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onSelectTool(tool.id)
+                  }}
+                  className={`btn-tactile w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#eceae7] text-[#111111]'
+                      : 'text-white/75 hover:text-white active:bg-white/15'
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4"
+                    stroke="currentColor"
+                    fill="none"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {tool.svg}
+                  </svg>
+                </button>
+              )
+            })}
           </div>
         </div>
       </div>

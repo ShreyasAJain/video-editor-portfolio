@@ -123,13 +123,13 @@ export const SketchCrown: React.FC<{
   )
 }
 
-/** Monochrome 5-point star badge */
+/** Monochrome 5-point star badge with gentle slow rotation */
 export const StarBadge: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
-    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-[#111]/10 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.18)] ${className}`}
+    className={`star-badge w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-[#111]/10 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.18)] ${className}`}
     aria-hidden="true"
   >
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="#111111">
+    <svg className="star-badge-icon" width="28" height="28" viewBox="0 0 24 24" fill="#111111">
       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
     </svg>
   </div>

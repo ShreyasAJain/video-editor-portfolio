@@ -103,8 +103,9 @@ function formatSec(seconds: number): string {
 function computePresetRect(preset: Exclude<CropPreset, 'free'>): CropRect {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1280
   const vh = typeof window !== 'undefined' ? window.innerHeight : 720
-  const maxW = vw * 0.82
-  const maxH = vh * 0.68
+  const isMobile = vw < 640
+  const maxW = vw * (isMobile ? 0.88 : 0.82)
+  const maxH = vh * (isMobile ? 0.52 : 0.68)
 
   let ratio = 16 / 9
   if (preset === '9:16') ratio = 9 / 16
@@ -961,7 +962,7 @@ export const EditorWorkspaceChrome: React.FC<EditorWorkspaceChromeProps> = ({
       {/* Upgraded Timeline Tool: Sequence Auto-Scroll Playback Bar */}
       {showTimelineBar && (
         <div
-          className="fixed left-1/2 -translate-x-1/2 z-[62] flex items-center gap-1.5 rounded-full bg-[#0e0e0e]/94 border border-white/20 backdrop-blur-md shadow-[0_14px_38px_rgba(0,0,0,0.68)] px-3 py-1.5"
+          className="fixed left-1/2 -translate-x-1/2 z-[62] flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#0e0e0e]/94 border border-white/20 backdrop-blur-md shadow-[0_14px_38px_rgba(0,0,0,0.68)] px-2.5 sm:px-3 py-1.5 max-w-[calc(100vw-1rem)] overflow-x-auto whitespace-nowrap"
           style={{ bottom: `${timelineBottomPx}px` }}
         >
           <button
@@ -1067,9 +1068,9 @@ export const EditorWorkspaceChrome: React.FC<EditorWorkspaceChromeProps> = ({
         </div>
       )}
 
-      {/* Color Grade live LUT panel */}
+      {/* Color Grade live LUT panel (centered on mobile, docked bottom-right on desktop) */}
       {gradeOpen && (
-        <div className="fixed bottom-[68px] right-4 sm:right-6 z-[64] w-[264px] rounded-xl bg-[#0f0f0f]/94 border border-white/20 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.78)] p-4 text-white">
+        <div className="fixed bottom-[68px] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-[64] w-[min(276px,calc(100vw-1.5rem))] rounded-xl bg-[#0f0f0f]/94 border border-white/20 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.78)] p-4 text-white">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-bold tracking-[0.14em] uppercase">Color Grade</span>
             <button
@@ -1153,7 +1154,7 @@ export const EditorWorkspaceChrome: React.FC<EditorWorkspaceChromeProps> = ({
 
       {/* Crop preset quick strip when crop is active */}
       {cropActive && (
-        <div className="fixed top-[116px] left-1/2 -translate-x-1/2 z-[64] flex items-center gap-1 rounded-full bg-[#0f0f0f]/94 border border-white/20 backdrop-blur-md px-2 py-1 shadow-xl">
+        <div className="fixed top-[116px] left-1/2 -translate-x-1/2 z-[64] flex flex-wrap justify-center items-center gap-1 rounded-2xl sm:rounded-full bg-[#0f0f0f]/94 border border-white/20 backdrop-blur-md px-2 py-1 shadow-xl max-w-[calc(100vw-1rem)]">
           {(['16:9', '9:16', '2.39:1', '1:1', 'free'] as CropPreset[]).map((ratio) => (
             <button
               key={ratio}
@@ -1191,7 +1192,7 @@ export const EditorWorkspaceChrome: React.FC<EditorWorkspaceChromeProps> = ({
       {/* Sleek floating active-tool bar (ONLY visible once user activates a tool or makes edits) */}
       {showFloatingDock && (
         <div
-          className="fixed top-[64px] left-1/2 -translate-x-1/2 z-[65] flex items-center gap-1 rounded-full bg-[#0f0f0f]/92 border border-white/20 backdrop-blur-md shadow-[0_14px_38px_rgba(0,0,0,0.7)] px-2 py-1.5 max-w-[96vw]"
+          className="fixed top-[64px] left-1/2 -translate-x-1/2 z-[65] flex items-center gap-0.5 sm:gap-1 rounded-full bg-[#0f0f0f]/92 border border-white/20 backdrop-blur-md shadow-[0_14px_38px_rgba(0,0,0,0.7)] px-1.5 sm:px-2 py-1.5 max-w-[calc(100vw-0.75rem)] overflow-x-auto"
           role="toolbar"
           aria-label="Active editor toolbar"
         >

@@ -29,7 +29,7 @@ export interface ExperienceItem {
 
 export interface ToolItem {
   abbr: string
-  logo?: 'davinci' | 'capcut'
+  icon: string
   name: string
   level: string
   tier: 'primary' | 'basics' | 'mobile'
@@ -42,13 +42,8 @@ export const PROFILE = {
   handle: '@cam.dotexe',
   instagramUrl: 'https://www.instagram.com/cam.dotexe/',
   instagramDmUrl: 'https://ig.me/m/cam.dotexe',
-  linkedinUrl: 'https://www.linkedin.com/in/shreyas-jain-9a53002ab',
-  githubUrl: 'https://github.com/ShreyasAJain',
   portfolioUrl: 'https://cam-dotexe.vercel.app/',
-  phoneDisplay: '+91-8618029809',
-  phoneHref: 'tel:+918618029809',
   email: 'shreyasajain415@gmail.com',
-  location: 'Tumakuru, India',
   year: '2026',
   role: 'Editor & Visual Storyteller',
   headlineSub: 'Video Editing, Photo Editing, Cinematic Reels & Visual Storytelling',
@@ -59,8 +54,8 @@ export const PROFILE = {
     following: '1',
   },
   downloads: {
-    atsResume: '/downloads/Shreyas_A_Jain_Video_Editor_ATS_Resume.pdf',
-    portfolioPdf: '/downloads/Shreyas_A_Jain_Video_Editor_Portfolio.pdf',
+    atsResume: '/downloads/Shreyas_A_Jain_Resume.pdf',
+    portfolioPdf: '/downloads/Shreyas_A_Jain_Portfolio.pdf',
   },
 }
 
@@ -118,7 +113,7 @@ export const CORE_CRAFT = [
 export const TOOLS: ToolItem[] = [
   {
     abbr: 'DR',
-    logo: 'davinci',
+    icon: '/images/tools/davinci-resolve.png',
     name: 'DaVinci Resolve',
     level: 'Primary',
     tier: 'primary',
@@ -127,6 +122,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     abbr: 'Pr',
+    icon: '/images/tools/premiere-pro.svg',
     name: 'Premiere Pro',
     level: 'Basics',
     tier: 'basics',
@@ -135,6 +131,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     abbr: 'Ae',
+    icon: '/images/tools/after-effects.svg',
     name: 'After Effects',
     level: 'Basics',
     tier: 'basics',
@@ -143,7 +140,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     abbr: 'Cc',
-    logo: 'capcut',
+    icon: '/images/tools/capcut.svg',
     name: 'CapCut',
     level: 'Mobile',
     tier: 'mobile',
@@ -152,6 +149,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     abbr: 'VN',
+    icon: '/images/tools/vn-editor.png',
     name: 'VN Editor',
     level: 'Mobile',
     tier: 'mobile',

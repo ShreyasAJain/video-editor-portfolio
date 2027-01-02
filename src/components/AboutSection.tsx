@@ -9,8 +9,8 @@ export const AboutSection: React.FC = () => {
       id="about"
       className="on-paper paper-grain relative bg-[#eceae7] text-[#111111] overflow-x-clip pb-20 sm:pb-28"
     >
-      {/* Authentic ripped dark top edge transitioning seamlessly from hero */}
-      <div className="relative -mt-[2px] w-full overflow-hidden">
+      {/* Authentic ripped dark top edge transitioning seamlessly from hero (lifted above grain) */}
+      <div className="relative z-10 -mt-[4px] w-full overflow-hidden leading-none">
         <TornEdgeDarkTop className="h-[54px] sm:h-[86px] lg:h-[104px]" />
       </div>
 

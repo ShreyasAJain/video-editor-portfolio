@@ -1,18 +1,16 @@
 import React, { useState } from 'react'
-import { Check, Copy, Github, Instagram, Linkedin } from 'lucide-react'
+import { Check, Copy, Instagram, Mail } from 'lucide-react'
 import { PROFILE, SERVICES_LIST } from '../data/portfolio'
 import { RippedPaperStrip, SketchCrown, StarBadge, TornEdgeDarkFooter } from './PaperGraphics'
 
 export const ContactFooter: React.FC = () => {
-  const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null)
+  const [copiedEmail, setCopiedEmail] = useState(false)
 
-  const copyText = async (value: string, field: 'phone' | 'email') => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(value)
-      setCopiedField(field)
-      window.setTimeout(() => {
-        setCopiedField((prev) => (prev === field ? null : prev))
-      }, 1800)
+      await navigator.clipboard.writeText(PROFILE.email)
+      setCopiedEmail(true)
+      window.setTimeout(() => setCopiedEmail(false), 1800)
     } catch {
       // Clipboard API fallback ignored gracefully
     }
@@ -59,16 +57,16 @@ export const ContactFooter: React.FC = () => {
         </div>
       </div>
 
-      {/* Torn dark ridge transitioning to warm paper bottom bar */}
-      <div className="relative -mt-[2px] w-full">
+      {/* Torn dark ridge transitioning to warm paper bottom bar (lifted above grain) */}
+      <div className="relative z-20 -mt-[4px] w-full leading-none">
         <TornEdgeDarkFooter className="h-[46px] sm:h-[72px] lg:h-[88px]" />
-        <StarBadge className="absolute left-[10%] sm:left-[14%] top-1/2 -translate-y-[38%] z-20" />
+        <StarBadge className="absolute left-[10%] sm:left-[14%] top-1/2 -translate-y-[38%] z-30" />
       </div>
 
       {/* Lower warm paper contact strip */}
-      <div className="paper-grain relative z-10 pt-8 sm:pt-10 pb-24 sm:pb-24">
-        {/* Continuous seamless services ribbon (no blank gaps on any screen width) */}
-        <div className="overflow-hidden border-y border-black/10 py-3.5 mb-10 sm:mb-12">
+      <div className="paper-grain relative z-10 -mt-[2px] pt-10 sm:pt-12 pb-28 sm:pb-24">
+        {/* Continuous seamless services ribbon (no hard line under star badge) */}
+        <div className="overflow-hidden border-b border-black/10 py-3.5 mb-10 sm:mb-12">
           <div className="services-ticker-track flex items-center whitespace-nowrap w-max">
             {[0, 1].map((half) => (
               <div key={half} className="flex items-center shrink-0" aria-hidden={half === 1}>
@@ -91,88 +89,58 @@ export const ContactFooter: React.FC = () => {
 
         {/* 3-column contact grid matching PDF */}
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-9 md:gap-6 items-end">
-          {/* Contact details with in-place copy confirmation */}
+          {/* Contact details (email only, privacy-safe) */}
           <div>
             <h3 className="font-display text-3xl sm:text-[2.3rem] text-[#111111] mb-3">
               Contact Me
             </h3>
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <a
-                  href={PROFILE.phoneHref}
-                  className="text-[14px] font-semibold text-[#222222] hover:text-[#111111] underline-offset-4 hover:underline"
-                >
-                  {PROFILE.phoneDisplay}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copyText(PROFILE.phoneDisplay, 'phone')}
-                  aria-label="Copy phone number"
-                  className="btn-tactile inline-flex items-center gap-1 rounded-full border border-black/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#333] hover:bg-[#111111] hover:text-[#eceae7] cursor-pointer"
-                >
-                  {copiedField === 'phone' ? (
-                    <>
-                      <Check className="w-2.5 h-2.5" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-2.5 h-2.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="text-[14px] font-semibold text-[#222222] hover:text-[#111111] underline-offset-4 hover:underline break-all"
-                >
-                  {PROFILE.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copyText(PROFILE.email, 'email')}
-                  aria-label="Copy email address"
-                  className="btn-tactile inline-flex items-center gap-1 rounded-full border border-black/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#333] hover:bg-[#111111] hover:text-[#eceae7] cursor-pointer"
-                >
-                  {copiedField === 'email' ? (
-                    <>
-                      <Check className="w-2.5 h-2.5" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-2.5 h-2.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="text-[14px] font-semibold text-[#222222] hover:text-[#111111] underline-offset-4 hover:underline break-all"
+              >
+                {PROFILE.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="btn-tactile inline-flex items-center gap-1 rounded-full border border-black/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#333] hover:bg-[#111111] hover:text-[#eceae7] cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-2.5 h-2.5" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-2.5 h-2.5" />
+                    Copy
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Center site & location (non-link) */}
+          {/* Center discipline & availability */}
           <div className="md:text-center">
             <span className="inline-block text-[17px] sm:text-[19px] font-extrabold tracking-[0.14em] uppercase text-[#111111] border-b-2 border-[#111111] pb-1 mb-2 select-text">
-              cam-dotexe.vercel.app
+              Video &amp; Photo Editing
             </span>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[#4d4d4d]">
-              {PROFILE.location} · Freelance &amp; Creator Collaborations
+              Open to Freelance &amp; Creator Collaborations
             </p>
           </div>
 
-          {/* Right monochrome social icons */}
+          {/* Right monochrome social icons (Mail & Instagram) */}
           <div className="flex flex-col md:items-end gap-2.5">
             <div className="flex items-center gap-2.5">
               <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
+                href={`mailto:${PROFILE.email}`}
+                aria-label="Send email"
                 className="btn-tactile w-10 h-10 rounded-full border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#eceae7] flex items-center justify-center"
               >
-                <Linkedin className="w-4 h-4" />
+                <Mail className="w-4 h-4" />
               </a>
               <a
                 href={PROFILE.instagramUrl}
@@ -182,15 +150,6 @@ export const ContactFooter: React.FC = () => {
                 className="btn-tactile w-10 h-10 rounded-full border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#eceae7] flex items-center justify-center"
               >
                 <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="btn-tactile w-10 h-10 rounded-full border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#eceae7] flex items-center justify-center"
-              >
-                <Github className="w-4 h-4" />
               </a>
             </div>
             <a

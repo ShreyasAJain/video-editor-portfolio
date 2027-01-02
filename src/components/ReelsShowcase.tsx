@@ -111,8 +111,8 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
         id="reels"
         className="film-grain relative bg-[#111111] text-white overflow-x-clip pb-20 sm:pb-28"
       >
-        {/* Torn off-white top divider */}
-        <div className="relative w-full -mt-[2px]">
+        {/* Torn off-white top divider (lifted above grain for seamless edge) */}
+        <div className="relative z-10 w-full -mt-[4px] overflow-hidden leading-none">
           <TornEdgePaperTop className="h-[52px] sm:h-[78px] lg:h-[94px]" />
           <div
             className="scotch-tape scotch-tape-light hidden sm:block w-[120px] h-[34px] left-[4%] -top-2 rotate-[28deg] z-20"
@@ -256,7 +256,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
       {/* ==================== BAND 5: CREATIVE CUTS & @CAM.DOTEXE ==================== */}
       <section
         id="cuts"
-        className="film-grain relative bg-[#0b0b0b] text-white border-t border-white/[0.06] py-20 sm:py-28 overflow-x-clip"
+        className="film-grain relative bg-[linear-gradient(180deg,#111111_0%,#0c0c0c_48%,#111111_100%)] text-white py-20 sm:py-28 overflow-x-clip"
       >
         <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -294,6 +294,61 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                     className="aspect-video"
                   />
                 )}
+              </div>
+
+              {/* Mobile & tablet compact @cam.dotexe profile card (with Message button) */}
+              <div className="lg:hidden mt-6 mb-8 max-w-[340px] mx-auto rounded-[24px] border border-white/15 bg-[#101010] p-4 shadow-[0_20px_48px_rgba(0,0,0,0.62)]">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/30 bg-[#1a1a1a] shrink-0">
+                    <picture className="block w-full h-full">
+                      <source srcSet="/images/shreyas-portrait.webp" type="image/webp" />
+                      <img
+                        src="/images/shreyas-portrait.png"
+                        alt="cam.dotexe avatar"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </picture>
+                    <picture
+                      className="chroma-reveal absolute inset-0 block w-full h-full"
+                      aria-hidden="true"
+                    >
+                      <source srcSet="/images/shreyas-portrait-color.webp" type="image/webp" />
+                      <img
+                        src="/images/shreyas-portrait-color.png"
+                        alt=""
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </picture>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[13px] font-bold text-white truncate">cam.dotexe</div>
+                    <div className="text-[10.5px] text-white/65 truncate">
+                      {PROFILE.name} · Editor
+                    </div>
+                    <div className="flex items-center gap-3 mt-1 text-[10px] text-white/75">
+                      <span><strong className="text-white">{PROFILE.stats.posts}</strong> posts</span>
+                      <span><strong className="text-white">{PROFILE.stats.followers}</strong> followers</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={PROFILE.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-tactile rounded-lg bg-white text-[#111111] text-[11px] font-bold py-2 text-center"
+                  >
+                    Follow
+                  </a>
+                  <a
+                    href={PROFILE.instagramDmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-tactile rounded-lg border border-white/25 text-white text-[11px] font-bold py-2 text-center active:bg-white/15"
+                  >
+                    Message
+                  </a>
+                </div>
               </div>
 
               {/* Desktop exact collage with iPhone centered cleanly */}
