@@ -529,6 +529,26 @@ footer#contact > div:first-child.film-grain::after {
   color: color-mix(in srgb, #1c2736 calc(var(--chroma, 0) * 100%), #111111);
 }
 
+/* Mobile / touch-only scroll-to-color focus (desktop keeps pure mouse-hover behavior) */
+@media (hover: none), (max-width: 1023px) {
+  .reel-frame[data-inview='true'] {
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 32px 68px rgba(0, 0, 0, 0.74);
+  }
+  .reel-frame[data-inview='true'] img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+  }
+  .reel-frame[data-inview='true'] .viewfinder-corner {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .tool-row[data-inview='true'] .tool-logo-img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+}
+
 /* Honor reduced motion cleanly */
 @media (prefers-reduced-motion: reduce) {
   .rec-dot,

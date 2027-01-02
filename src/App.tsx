@@ -357,6 +357,39 @@ export default function App() {
     return () => window.removeEventListener('load', refresh)
   }, [])
 
+  // Mobile/touch-only scroll-to-color: reel cards & tool logos gently shift to original color as they pass center screen
+  useEffect(() => {
+    const isTouchOrMobile = () =>
+      window.matchMedia('(hover: none)').matches || window.innerWidth < 1024
+    if (!isTouchOrMobile()) return
+
+    const targets = document.querySelectorAll<HTMLElement>('.reel-frame, .tool-row')
+    if (targets.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement
+          if (entry.isIntersecting) {
+            el.setAttribute('data-inview', 'true')
+          } else {
+            el.removeAttribute('data-inview')
+          }
+        }
+      },
+      {
+        rootMargin: '-26% 0px -26% 0px',
+        threshold: 0.25,
+      }
+    )
+
+    targets.forEach((el) => observer.observe(el))
+    return () => {
+      observer.disconnect()
+      targets.forEach((el) => el.removeAttribute('data-inview'))
+    }
+  }, [])
+
   // Navigation & Timeline Scrubbing handlers
   const scrollToSection = useCallback((id: string) => {
     const target = document.getElementById(id)
