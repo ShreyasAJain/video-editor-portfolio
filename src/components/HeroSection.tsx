@@ -89,47 +89,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         />
 
         {/* Center Hero Wordmark Composition */}
-        <div className="relative z-10 flex flex-col items-center lg:ml-24 xl:ml-10 w-full max-w-[920px]">
-          <div className="relative w-full flex flex-col items-center">
-            {/* Handwritten script accent */}
-            <div className="hero-script font-script self-start sm:ml-[6%] -mb-2 sm:-mb-5 md:-mb-7 text-[clamp(1.75rem,4vw,2.75rem)] text-white -rotate-[2deg] drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)] z-30">
+        <div className="relative z-10 flex flex-col items-center lg:ml-24 xl:ml-10 w-full max-w-[920px] px-2 sm:px-0">
+          {/* Tight wordmark lockup so Editor, FOLIO strip & Clapper stay anchored to PORTFOLIO at every screen width */}
+          <div className="relative inline-flex flex-col items-center max-w-full">
+            {/* Handwritten script accent anchored over PO */}
+            <div className="hero-script font-script self-start ml-[2%] -mb-2 sm:-mb-5 md:-mb-7 text-[clamp(1.6rem,4.5vw,2.75rem)] text-white -rotate-[2deg] drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)] z-30">
               Editor
             </div>
 
             {/* Giant ultra-condensed PORTFOLIO */}
-            <div className="relative w-full flex justify-center items-center select-none">
-              <h1 className="hero-wordmark font-poster text-white leading-[0.82] tracking-[0.02em] text-[clamp(5.6rem,23.5vw,27rem)] scale-y-[0.96] text-center">
+            <div className="relative inline-flex justify-center items-center select-none">
+              <h1 className="hero-wordmark font-poster text-white leading-[0.82] tracking-[0.02em] text-[clamp(8.2rem,31vw,27rem)] scale-y-[0.96] text-center">
                 PORTFOLIO
               </h1>
 
-              {/* Ripped monochrome paper band slashing across FOLIO */}
+              {/* Ripped monochrome paper band slashing strictly across FOLIO */}
               <div
-                className="hero-rip-band absolute right-[4%] sm:right-[7%] md:right-[8%] top-[28%] sm:top-[25%] w-[58%] sm:w-[52%] aspect-[520/178] -rotate-[5.5deg] drop-shadow-[0_18px_32px_rgba(0,0,0,0.68)] z-20 pointer-events-none"
+                className="hero-rip-band absolute -right-[3%] sm:-right-[3%] top-[28%] sm:top-[25%] w-[58%] sm:w-[56%] aspect-[520/178] -rotate-[5.5deg] drop-shadow-[0_18px_32px_rgba(0,0,0,0.68)] z-20 pointer-events-none"
                 aria-hidden="true"
               >
                 <RippedPaperStrip />
-                <div className="absolute inset-0 flex items-center justify-center font-poster text-[#0e0e0e] leading-[0.8] tracking-[0.05em] text-[clamp(3.1rem,10.5vw,12rem)] scale-x-[1.08] -translate-y-[2%]">
+                <div className="absolute inset-0 flex items-center justify-center font-poster text-[#0e0e0e] leading-[0.8] tracking-[0.05em] text-[clamp(3.6rem,13vw,12rem)] scale-x-[1.06] -translate-y-[2%]">
                   FOLIO
                 </div>
               </div>
 
               {/* Translucent tape bottom-right of ripped paper */}
               <div
-                className="scotch-tape hidden sm:block w-[96px] h-[28px] right-[0%] md:right-[-2%] bottom-[8%] rotate-[28deg] z-30"
+                className="scotch-tape hidden sm:block w-[96px] h-[28px] -right-[6%] md:-right-[8%] bottom-[8%] rotate-[28deg] z-30"
                 aria-hidden="true"
               />
-            </div>
 
-            {/* Circular film-clapper sticker overlapping top-right */}
-            <div className="hero-sticker absolute -top-1 sm:-top-6 right-1 sm:-right-2 lg:-right-6 xl:-right-16 w-[74px] h-[74px] sm:w-[132px] sm:h-[132px] lg:w-[158px] lg:h-[158px] rotate-[9deg] drop-shadow-[0_16px_34px_rgba(0,0,0,0.66)] z-30">
-              <ClapperSticker armRef={clapperArmRef} />
+              {/* Circular film-clapper sticker anchored neatly on top-right corner of PORTFOLIO */}
+              <div className="hero-sticker absolute -top-[20%] -right-[7%] sm:-top-[16%] sm:-right-[9%] lg:-right-[12%] w-[58px] h-[58px] sm:w-[126px] sm:h-[126px] lg:w-[156px] lg:h-[156px] rotate-[9deg] drop-shadow-[0_16px_34px_rgba(0,0,0,0.66)] z-30">
+                <ClapperSticker armRef={clapperArmRef} />
+              </div>
             </div>
           </div>
 
           {/* Bottom pill + year + crisp actions */}
           <div className="hero-meta mt-8 sm:mt-10 w-full flex flex-col sm:flex-row items-center justify-between gap-5 z-20">
             <div className="flex flex-col sm:flex-row items-center gap-3.5">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/22 bg-white/[0.04] text-[11px] sm:text-[12px] tracking-[0.16em] uppercase font-semibold text-[#e0e0e0]">
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border border-white/22 bg-white/[0.04] text-[10px] sm:text-[12px] tracking-[0.12em] sm:tracking-[0.16em] uppercase font-semibold text-[#e0e0e0] whitespace-nowrap">
                 <span className="w-2 h-2 rounded-full bg-white rec-dot" />
                 <span>Video &amp; Photo Editing · {PROFILE.handle}</span>
               </div>

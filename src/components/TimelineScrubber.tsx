@@ -107,7 +107,7 @@ export const TimelineScrubber: React.FC<TimelineScrubberProps> = ({
                     e.stopPropagation()
                     onJump(clip.id)
                   }}
-                  className={`relative rounded-[3px] flex items-center justify-center text-[8.5px] sm:text-[9px] font-semibold tracking-[0.12em] uppercase transition-colors duration-200 cursor-pointer ${
+                  className={`relative rounded-[3px] flex items-center justify-center text-[7.5px] sm:text-[9px] font-semibold tracking-[0.06em] sm:tracking-[0.12em] uppercase transition-colors duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-[#eceae7]/24 text-white'
                       : 'bg-white/[0.04] text-white/45 hover:bg-white/12 hover:text-white/80'

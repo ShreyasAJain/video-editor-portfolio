@@ -442,8 +442,8 @@ footer#contact .crown-draw-wrap svg {
   mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 88%, transparent 100%);
 }
 #cover.film-grain::after {
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 94%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 94%);
 }
 footer#contact > div:first-child.film-grain::after {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 66%, transparent 100%);
@@ -469,19 +469,21 @@ footer#contact > div:first-child.film-grain::after {
 
 /* Subtle cinematic color reveal driven by Color Grade -> Saturation slider (0 = monochrome) */
 [data-chroma='on'] #cover {
+  background-color: color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111);
   background-image:
     linear-gradient(
       180deg,
-      transparent 44%,
-      color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111) 96%
+      transparent 40%,
+      color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111) 88%,
+      color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111) 100%
     ),
     radial-gradient(
-      circle at 62% 38%,
+      circle at 62% 36%,
       rgba(229, 114, 72, calc(var(--chroma, 0) * 0.28)) 0%,
-      rgba(26, 74, 110, calc(var(--chroma, 0) * 0.38)) 42%,
-      rgba(9, 16, 26, calc(var(--chroma, 0) * 0.65)) 100%
+      rgba(26, 74, 110, calc(var(--chroma, 0) * 0.38)) 40%,
+      rgba(16, 24, 34, calc(var(--chroma, 0) * 0.92)) 100%
     ),
-    radial-gradient(circle at 60% 42%, #1b1b1b 0%, #101010 58%, #090909 100%);
+    radial-gradient(circle at 60% 40%, #1b1b1b 0%, #111111 72%, #111111 100%);
 }
 [data-chroma='on'] .hero-script {
   color: color-mix(in srgb, #f2b866 calc(var(--chroma, 0) * 100%), #ffffff);
