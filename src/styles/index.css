@@ -142,11 +142,13 @@
 }
 
 .reel-frame img {
+  filter: grayscale(100%);
   filter: grayscale(calc((1 - var(--chroma, 0)) * 100%));
   transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), filter 0.32s ease;
 }
 
 .phone-reel-thumb img {
+  filter: grayscale(100%);
   filter: grayscale(calc((1 - var(--chroma, 0)) * 100%));
   transition: transform 0.35s ease, filter 0.32s ease;
 }
@@ -454,6 +456,7 @@ footer#contact > div:first-child.film-grain::after {
 
 /* Official tool logos: monochrome by default, original color on hover/tap or Saturation slider */
 .tool-logo-img {
+  filter: grayscale(100%);
   filter: grayscale(calc((1 - var(--chroma, 0)) * 100%));
   transition: filter 0.32s ease, transform 0.28s ease;
 }
