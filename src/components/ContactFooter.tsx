@@ -67,18 +67,22 @@ export const ContactFooter: React.FC = () => {
 
       {/* Lower warm paper contact strip */}
       <div className="paper-grain relative z-10 pt-8 sm:pt-10 pb-24 sm:pb-24">
-        {/* Continuous services ribbon */}
+        {/* Continuous seamless services ribbon (no blank gaps on any screen width) */}
         <div className="overflow-hidden border-y border-black/10 py-3.5 mb-10 sm:mb-12">
           <div className="services-ticker-track flex items-center whitespace-nowrap w-max">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center shrink-0" aria-hidden={dup === 1}>
-                {SERVICES_LIST.map((service) => (
-                  <span key={`${dup}-${service}`} className="flex items-center">
-                    <span className="font-display text-[20px] sm:text-[26px] tracking-[0.06em] text-[#111111] px-6">
-                      {service}
-                    </span>
-                    <span className="text-[#888] font-bold">|</span>
-                  </span>
+            {[0, 1].map((half) => (
+              <div key={half} className="flex items-center shrink-0" aria-hidden={half === 1}>
+                {[0, 1, 2].map((repeat) => (
+                  <React.Fragment key={`${half}-${repeat}`}>
+                    {SERVICES_LIST.map((service) => (
+                      <span key={`${half}-${repeat}-${service}`} className="flex items-center shrink-0">
+                        <span className="font-display text-[20px] sm:text-[26px] tracking-[0.06em] text-[#111111] px-6">
+                          {service}
+                        </span>
+                        <span className="text-[#888] font-bold">|</span>
+                      </span>
+                    ))}
+                  </React.Fragment>
                 ))}
               </div>
             ))}
@@ -148,16 +152,11 @@ export const ContactFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Center site & location */}
+          {/* Center site & location (non-link) */}
           <div className="md:text-center">
-            <a
-              href={PROFILE.portfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-[17px] sm:text-[19px] font-extrabold tracking-[0.14em] uppercase text-[#111111] border-b-2 border-[#111111] pb-1 mb-2 hover:opacity-75 transition-opacity"
-            >
+            <span className="inline-block text-[17px] sm:text-[19px] font-extrabold tracking-[0.14em] uppercase text-[#111111] border-b-2 border-[#111111] pb-1 mb-2 select-text">
               cam-dotexe.vercel.app
-            </a>
+            </span>
             <p className="text-[11px] tracking-[0.14em] uppercase text-[#4d4d4d]">
               {PROFILE.location} · Freelance &amp; Creator Collaborations
             </p>
@@ -207,7 +206,7 @@ export const ContactFooter: React.FC = () => {
 
         {/* Bottom quiet copyright */}
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mt-10 pt-5 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-[10.5px] tracking-[0.16em] uppercase text-[#5c5c5c]">
-          <span>{PROFILE.name} — Video Editor Portfolio</span>
+          <span>{PROFILE.name} — Editor Portfolio</span>
           <span>{PROFILE.year}</span>
         </div>
       </div>

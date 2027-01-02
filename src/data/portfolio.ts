@@ -9,7 +9,7 @@ export interface ReelItem {
   format: string
   aspect: string
   date: string
-  likes: number
+  likes?: number
   isTop?: boolean
   image: string
   fallbackImage: string
@@ -29,6 +29,7 @@ export interface ExperienceItem {
 
 export interface ToolItem {
   abbr: string
+  logo?: 'davinci' | 'capcut'
   name: string
   level: string
   tier: 'primary' | 'basics' | 'mobile'
@@ -40,6 +41,7 @@ export const PROFILE = {
   name: 'Shreyas A Jain',
   handle: '@cam.dotexe',
   instagramUrl: 'https://www.instagram.com/cam.dotexe/',
+  instagramDmUrl: 'https://ig.me/m/cam.dotexe',
   linkedinUrl: 'https://www.linkedin.com/in/shreyas-jain-9a53002ab',
   githubUrl: 'https://github.com/ShreyasAJain',
   portfolioUrl: 'https://cam-dotexe.vercel.app/',
@@ -48,19 +50,13 @@ export const PROFILE = {
   email: 'shreyasajain415@gmail.com',
   location: 'Tumakuru, India',
   year: '2026',
-  role: 'Video Editor & Visual Storyteller',
-  headlineSub: 'Specializing in Cinematic Reels, Short-Form Storytelling & Mobile-First Edits',
-  bio: 'I craft mood-driven reels, visual essays, and clean short-form edits that turn everyday frames into stories worth rewatching. Working across DaVinci Resolve, CapCut, and VN alongside foundational skills in Premiere Pro and After Effects, I focus on pacing, color, and atmosphere from raw clip to final export.',
+  role: 'Editor & Visual Storyteller',
+  headlineSub: 'Video Editing, Photo Editing, Cinematic Reels & Visual Storytelling',
+  bio: 'I craft mood-driven reels, visual essays, photo edits, and clean short-form cuts that turn everyday frames into stories worth rewatching. Working across DaVinci Resolve, CapCut, and VN alongside foundational skills in Premiere Pro and After Effects, I focus on pacing, color, retouching, and atmosphere from raw capture to final export.',
   stats: {
     posts: '53',
     followers: '49',
     following: '1',
-  },
-  education: {
-    degree: 'B.E. Electronics & Telecommunication',
-    school: 'Siddaganga Institute of Technology, Tumakuru',
-    period: '2023 – Present',
-    score: 'CGPA: 8.61',
   },
   downloads: {
     atsResume: '/downloads/Shreyas_A_Jain_Video_Editor_ATS_Resume.pdf',
@@ -72,7 +68,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     period: '2025 – Present',
     org: '@cam.dotexe · Instagram',
-    role: 'Independent Reel Creator & Video Editor',
+    role: 'Independent Reel Creator & Editor',
     summary:
       '53+ published cinematic reels, travel edits, visual essays & monochrome frame studies.',
     highlights: [
@@ -104,6 +100,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const EDITING_TYPES = [
   'Cinematic Storytelling Reels',
+  'Photo Editing & Retouching',
   'Short-Form Social Edits',
   'Music & Mood-Synced Cuts',
   'Automotive & Ride Edits',
@@ -113,7 +110,7 @@ export const EDITING_TYPES = [
 
 export const CORE_CRAFT = [
   'Pacing, Rhythm & Speed Ramps',
-  'Color Grading & B&W Mood',
+  'Color Grading, Toning & B&W Mood',
   'Typography & Title Overlays',
   'Frame Composition & Shooting',
 ]
@@ -121,6 +118,7 @@ export const CORE_CRAFT = [
 export const TOOLS: ToolItem[] = [
   {
     abbr: 'DR',
+    logo: 'davinci',
     name: 'DaVinci Resolve',
     level: 'Primary',
     tier: 'primary',
@@ -145,6 +143,7 @@ export const TOOLS: ToolItem[] = [
   },
   {
     abbr: 'Cc',
+    logo: 'capcut',
     name: 'CapCut',
     level: 'Mobile',
     tier: 'mobile',
@@ -305,6 +304,26 @@ export const REELS: ReelItem[] = [
     craftTags: ['Split Typography', 'Relatable Hook', 'Top Performer'],
     software: ['CapCut', 'DaVinci Resolve'],
   },
+  {
+    id: 'nothing-phone-2',
+    index: '07',
+    shortTitle: 'NOTHING PHONE (2)',
+    title: 'Shot on Nothing Phone (2) — Monsoon',
+    subtitle: 'Monsoon Fast-Cut Edit',
+    category: 'creative',
+    tag: 'Monsoon • Fast Cuts',
+    format: 'Rotated 16:9 Cinema',
+    aspect: '16/9',
+    date: 'Dec 2026',
+    likes: 63,
+    image: '/images/reel-nothing-phone.webp',
+    fallbackImage: '/images/reel-nothing-phone.jpg',
+    url: 'https://www.instagram.com/reel/Dhho7ksOBk2/',
+    notes:
+      'Cinematic widescreen edit shot on Nothing Phone (2) pairing a minimal cobalt-blue sky light-pole silhouette with dot-matrix typography and rhythm-driven cuts.',
+    craftTags: ['Dot-Matrix Type', 'Minimal Framing', 'Fast Cuts'],
+    software: ['DaVinci Resolve', 'CapCut'],
+  },
 ]
 
 export const TIMELINE_MARKERS = [
@@ -318,7 +337,9 @@ export const TIMELINE_MARKERS = [
 
 export const SERVICES_LIST = [
   'Cinematic Reels',
+  'Photo Editing',
   'Short-Form Edits',
+  'Color Grading',
   'Mobile Editing',
   'Visual Storytelling',
 ]

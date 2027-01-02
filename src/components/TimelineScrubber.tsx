@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { TIMELINE_MARKERS } from '../data/portfolio'
+import type { TimelineBookmark } from './EditorWorkspace'
 
 interface TimelineScrubberProps {
   progress: number
@@ -7,6 +8,8 @@ interface TimelineScrubberProps {
   timecode: string
   onScrub: (fraction: number) => void
   onJump: (id: string) => void
+  highlighted?: boolean
+  bookmarks?: TimelineBookmark[]
 }
 
 /**
@@ -19,6 +22,8 @@ export const TimelineScrubber: React.FC<TimelineScrubberProps> = ({
   timecode,
   onScrub,
   onJump,
+  highlighted = false,
+  bookmarks = [],
 }) => {
   const trackRef = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -53,7 +58,14 @@ export const TimelineScrubber: React.FC<TimelineScrubberProps> = ({
       className="fixed bottom-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
       aria-label="Portfolio timeline scrubber"
     >
-      <div className="max-w-[920px] mx-auto pointer-events-auto rounded-xl bg-[#101010]/88 border border-white/14 backdrop-blur-md shadow-[0_14px_40px_rgba(0,0,0,0.58)] px-3 sm:px-4 py-2 flex items-center gap-3">
+      <div
+        className={`max-w-[920px] mx-auto pointer-events-auto rounded-xl bg-[#101010]/88 backdrop-blur-md shadow-[0_14px_40px_rgba(0,0,0,0.58)] px-3 sm:px-4 py-2 flex items-center gap-3 border transition-all duration-300 ${
+          highlighted
+            ? 'border-white/75 ring-2 ring-white/35'
+            : 'border-white/14'
+        }`}
+        data-editor-ui="true"
+      >
         {/* Timecode chip */}
         <div className="hidden sm:flex items-center gap-2 shrink-0 pr-2 border-r border-white/12">
           <span className="w-1.5 h-1.5 rounded-full bg-[#eceae7] rec-dot" />
@@ -112,6 +124,22 @@ export const TimelineScrubber: React.FC<TimelineScrubberProps> = ({
             className="absolute inset-y-0 left-0 bg-[#eceae7]/10 pointer-events-none"
             style={{ width: `${progress * 100}%` }}
           />
+
+          {/* Timeline bookmark markers dropped with Timeline tool */}
+          {bookmarks.map((bm) => (
+            <button
+              key={bm.id}
+              type="button"
+              title={`Marker · ${bm.timecode}`}
+              aria-label={`Jump to marker at ${bm.timecode}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                onScrub(bm.fraction)
+              }}
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#eceae7] border border-[#111111] z-10 hover:scale-125 transition-transform cursor-pointer"
+              style={{ left: `${Math.min(98, Math.max(2, bm.fraction * 100))}%` }}
+            />
+          ))}
 
           {/* Razor playhead needle */}
           <div

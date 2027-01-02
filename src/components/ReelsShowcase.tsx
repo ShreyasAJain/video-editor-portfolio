@@ -99,8 +99,10 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
   const littleThings = creative[0]
   const randomFrames = creative[1]
   const artOfNotKnowing = creative[2]
+  const nothingPhone = creative[3]
 
-  const phoneItems = phoneTab === 'reels' ? REELS : [...REELS].reverse()
+  const phoneItems =
+    phoneTab === 'reels' ? REELS.slice(0, 6) : [...REELS].reverse().slice(0, 6)
 
   return (
     <>
@@ -156,7 +158,8 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                             {reel.title}
                           </div>
                           <div className="text-[11px] tracking-[0.1em] uppercase text-[#9b9b9b] mt-0.5">
-                            {reel.tag} · {reel.date} · {reel.likes} Likes
+                            {reel.tag} · {reel.date}
+                            {reel.likes !== undefined ? ` · ${reel.likes} Likes` : ''}
                           </div>
                         </div>
                       </div>
@@ -280,8 +283,17 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                   isActive={hoveredCreative === artOfNotKnowing.id}
                   onHover={setHoveredCreative}
                   onSelect={onSelectReel}
-                  className="aspect-square sm:col-span-2 max-w-[380px] mx-auto w-full"
+                  className="aspect-square"
                 />
+                {nothingPhone && (
+                  <ReelCard
+                    reel={nothingPhone}
+                    isActive={hoveredCreative === nothingPhone.id}
+                    onHover={setHoveredCreative}
+                    onSelect={onSelectReel}
+                    className="aspect-video"
+                  />
+                )}
               </div>
 
               {/* Desktop exact collage with iPhone centered cleanly */}
@@ -321,6 +333,20 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                   />
                 </div>
 
+                {/* Bottom-right card: New Reel — Shot on Nothing Phone (2) */}
+                {nothingPhone && (
+                  <div className="parallax-reel-b absolute right-0 bottom-[8%] w-[38%] aspect-video z-20">
+                    <ReelCard
+                      reel={nothingPhone}
+                      isActive={hoveredCreative === nothingPhone.id}
+                      onHover={setHoveredCreative}
+                      onSelect={onSelectReel}
+                      className="w-full h-full"
+                      capClassName="flex-row-reverse text-right pl-[26%]"
+                    />
+                  </div>
+                )}
+
                 {/* Tape accents */}
                 <div
                   className="scotch-tape w-[98px] h-[28px] -left-3 top-[9%] -rotate-[32deg] z-40"
@@ -340,12 +366,23 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                     <span>···</span>
                   </div>
                   <div className="flex items-center gap-3 mb-2.5 px-0.5">
-                    <div className="w-12 h-12 rounded-full overflow-hidden border border-white/30 bg-[#1a1a1a] shrink-0">
-                      <picture>
+                    <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/30 bg-[#1a1a1a] shrink-0">
+                      <picture className="block w-full h-full">
                         <source srcSet="/images/shreyas-portrait.webp" type="image/webp" />
                         <img
                           src="/images/shreyas-portrait.png"
                           alt="cam.dotexe avatar"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </picture>
+                      <picture
+                        className="chroma-reveal absolute inset-0 block w-full h-full"
+                        aria-hidden="true"
+                      >
+                        <source srcSet="/images/shreyas-portrait-color.webp" type="image/webp" />
+                        <img
+                          src="/images/shreyas-portrait-color.png"
+                          alt=""
                           className="w-full h-full object-cover object-top"
                         />
                       </picture>
@@ -372,8 +409,8 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                     </div>
                   </div>
                   <div className="text-[9.5px] leading-[1.4] text-white/80 px-0.5 mb-2.5">
-                    <strong className="text-white block">Shreyas A Jain · Video Editor</strong>
-                    Cinematic reels · storytelling · frames
+                    <strong className="text-white block">Shreyas A Jain · Editor</strong>
+                    Video &amp; photo editing · reels · frames
                     <br />
                     DaVinci Resolve · CapCut · VN · Pr · Ae
                   </div>
@@ -387,12 +424,12 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                       Follow
                     </a>
                     <a
-                      href={PROFILE.portfolioUrl}
+                      href={PROFILE.instagramDmUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-tactile rounded-[6px] border border-white/25 text-white text-[9.5px] font-bold py-1.5 text-center hover:bg-white/10"
                     >
-                      Portfolio
+                      Message
                     </a>
                   </div>
                   <div className="grid grid-cols-3 border-b border-white/12 mb-1.5 text-[9px] font-bold uppercase tracking-[0.08em]">
@@ -427,7 +464,7 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                         type="button"
                         onClick={() => onSelectReel(item)}
                         aria-label={`Open ${item.shortTitle}`}
-                        className="aspect-square overflow-hidden bg-[#1a1a1a] cursor-pointer group"
+                        className="phone-reel-thumb aspect-square overflow-hidden bg-[#1a1a1a] cursor-pointer group"
                       >
                         <picture>
                           <source srcSet={item.image} type="image/webp" />
@@ -487,7 +524,8 @@ export const ReelsShowcase: React.FC<ReelsShowcaseProps> = ({ onSelectReel }) =>
                             )}
                           </div>
                           <div className="text-[11px] tracking-[0.1em] uppercase text-[#9b9b9b] mt-0.5">
-                            {reel.tag} · {reel.date} · {reel.likes} Likes
+                            {reel.tag} · {reel.date}
+                            {reel.likes !== undefined ? ` · ${reel.likes} Likes` : ''}
                           </div>
                         </div>
                       </div>

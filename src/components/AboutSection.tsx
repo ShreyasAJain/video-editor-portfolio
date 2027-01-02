@@ -35,9 +35,6 @@ export const AboutSection: React.FC = () => {
             <div className="reveal-up">
               <div className="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#111111] border-b-2 border-[#111111] pb-2 mb-4 flex items-center justify-between">
                 <span>Relevant Experience</span>
-                <span className="font-tc font-medium text-[10px] tracking-[0.06em] text-[#555]">
-                  {PROFILE.education.score}
-                </span>
               </div>
 
               <div className="divide-y divide-black/12">
@@ -61,34 +58,23 @@ export const AboutSection: React.FC = () => {
                 ))}
               </div>
 
-              {/* Education compact strip */}
-              <div className="mt-4 pt-3.5 border-t border-black/15 flex flex-wrap items-baseline justify-between gap-2 text-[12.5px] text-[#3b3b3b]">
-                <span>
-                  <strong className="text-[#111111]">{PROFILE.education.degree}</strong> ·{' '}
-                  {PROFILE.education.school}
-                </span>
-                <span className="font-tc text-[11px] text-[#555]">
-                  {PROFILE.education.period}
-                </span>
-              </div>
-
               {/* Real downloadable PDF actions */}
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href={PROFILE.downloads.portfolioPdf}
-                  download="Shreyas_A_Jain_Video_Editor_Resume.pdf"
+                  download="Shreyas_A_Jain_Portfolio.pdf"
                   className="btn-tactile inline-flex items-center gap-2 rounded-full bg-[#111111] text-[#eceae7] hover:bg-[#2a2a2a] px-5 py-2.5 text-[11.5px] font-bold tracking-[0.12em] uppercase"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>Creative Resume PDF</span>
+                  <span>Portfolio PDF</span>
                 </a>
                 <a
                   href={PROFILE.downloads.atsResume}
-                  download="Shreyas_A_Jain_Video_Editor_ATS_Resume.pdf"
+                  download="Shreyas_A_Jain_Resume.pdf"
                   className="btn-tactile inline-flex items-center gap-2 rounded-full border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#eceae7] px-5 py-2.5 text-[11.5px] font-bold tracking-[0.12em] uppercase"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>ATS Resume PDF</span>
+                  <span>Resume</span>
                 </a>
               </div>
             </div>
@@ -125,15 +111,28 @@ export const AboutSection: React.FC = () => {
                 </text>
               </svg>
 
-              {/* Background-removed B&W cutout portrait */}
-              <picture className="portrait-cutout absolute bottom-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[390px] z-20 pointer-events-none select-none">
-                <source srcSet="/images/shreyas-portrait.webp" type="image/webp" />
-                <img
-                  src="/images/shreyas-portrait.png"
-                  alt="Portrait of Shreyas A Jain, Video Editor"
-                  className="w-full h-auto block object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.34)]"
-                />
-              </picture>
+              {/* Background-removed cutout portrait (B&W default, cross-fades to color on Saturation slider) */}
+              <div className="portrait-cutout absolute bottom-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[390px] z-20 pointer-events-none select-none">
+                <picture className="block w-full">
+                  <source srcSet="/images/shreyas-portrait.webp" type="image/webp" />
+                  <img
+                    src="/images/shreyas-portrait.png"
+                    alt="Portrait of Shreyas A Jain, Editor"
+                    className="w-full h-auto block object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.34)]"
+                  />
+                </picture>
+                <picture
+                  className="chroma-reveal absolute inset-0 block w-full h-full"
+                  aria-hidden="true"
+                >
+                  <source srcSet="/images/shreyas-portrait-color.webp" type="image/webp" />
+                  <img
+                    src="/images/shreyas-portrait-color.png"
+                    alt=""
+                    className="w-full h-auto block object-contain"
+                  />
+                </picture>
+              </div>
 
               {/* Hand-drawn sketchy crown drawing itself on scroll */}
               <div className="crown-draw-wrap absolute -top-[4%] left-[44%] -translate-x-1/2 w-[92px] sm:w-[112px] h-[66px] sm:h-[78px] -rotate-[8deg] z-30">

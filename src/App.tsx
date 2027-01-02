@@ -13,6 +13,19 @@ import { CraftSection } from './components/CraftSection'
 import { ReelsShowcase } from './components/ReelsShowcase'
 import { ContactFooter } from './components/ContactFooter'
 import { ReelModal } from './components/ReelModal'
+import {
+  buildGradeFilter,
+  DEFAULT_GRADE,
+  EditorAnnotations,
+  EditorWorkspaceChrome,
+  type ColorGradeState,
+  type CropPreset,
+  type CutLine,
+  type EditorTool,
+  type KeyframePin,
+  type TextNote,
+  type TimelineBookmark,
+} from './components/EditorWorkspace'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -36,6 +49,237 @@ export default function App() {
   const [progress, setProgress] = useState(0)
   const [timecode, setTimecode] = useState('00:00:00:00')
   const [selectedReel, setSelectedReel] = useState<ReelItem | null>(null)
+
+  // Interactive NLE editor tool state (in-memory only: reloading restores clean original site)
+  const [activeTool, setActiveTool] = useState<EditorTool>('select')
+  const [razorFlashKey, setRazorFlashKey] = useState(0)
+  const [cuts, setCuts] = useState<CutLine[]>([])
+  const [keyframes, setKeyframes] = useState<KeyframePin[]>([])
+  const [textNotes, setTextNotes] = useState<TextNote[]>([])
+  const [bookmarks, setBookmarks] = useState<TimelineBookmark[]>([])
+  const [cropActive, setCropActive] = useState(false)
+  const [cropPreset, setCropPreset] = useState<CropPreset>('16:9')
+  const [showThirds, setShowThirds] = useState(true)
+  const [audioActive, setAudioActive] = useState(false)
+  const [gradeOpen, setGradeOpen] = useState(false)
+  const [grade, setGrade] = useState<ColorGradeState>(DEFAULT_GRADE)
+  // Sequence Player (Timeline tool) & Keyframe Path Animator
+  const [sequencePlaying, setSequencePlaying] = useState(false)
+  const [sequenceSpeed, setSequenceSpeed] = useState(1)
+  const [keyframePlaying, setKeyframePlaying] = useState(false)
+  const [activeKeyframeId, setActiveKeyframeId] = useState<number | null>(null)
+  const nextIdRef = useRef(1)
+
+  const handleSelectTool = useCallback((tool: EditorTool) => {
+    setActiveTool(tool)
+    if (tool === 'razor') {
+      setRazorFlashKey((k) => k + 1)
+    } else if (tool === 'crop') {
+      setCropActive(true)
+    } else if (tool === 'audio') {
+      setAudioActive((a) => !a)
+    } else if (tool === 'grade') {
+      setGradeOpen(true)
+    } else if (tool === 'select') {
+      // Returning to Cursor restores normal website browsing & closes transient panels
+      setGradeOpen(false)
+      setSequencePlaying(false)
+      setKeyframePlaying(false)
+      setActiveKeyframeId(null)
+    }
+  }, [])
+
+  const handleResetEdits = useCallback(() => {
+    setActiveTool('select')
+    setCuts([])
+    setKeyframes([])
+    setTextNotes([])
+    setBookmarks([])
+    setCropActive(false)
+    setAudioActive(false)
+    setGradeOpen(false)
+    setGrade(DEFAULT_GRADE)
+    setSequencePlaying(false)
+    setKeyframePlaying(false)
+    setActiveKeyframeId(null)
+  }, [])
+
+  // Auto-scroll sequence playback loop when Timeline Play is active
+  useEffect(() => {
+    if (!sequencePlaying) return
+    let rafId = 0
+    let lastTime = performance.now()
+
+    const step = (now: number) => {
+      const dt = (now - lastTime) / 1000
+      lastTime = now
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const delta = dt * 210 * sequenceSpeed
+      const curr = lenisRef.current ? lenisRef.current.scroll : window.scrollY
+      const next = Math.min(max, curr + delta)
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(next, { immediate: true })
+      } else {
+        window.scrollTo({ top: next, behavior: 'auto' })
+      }
+
+      if (next >= max - 1) {
+        setSequencePlaying(false)
+        return
+      }
+      rafId = requestAnimationFrame(step)
+    }
+
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
+  }, [sequencePlaying, sequenceSpeed])
+
+  // Stop auto-scroll smoothly if visitor manually wheels
+  useEffect(() => {
+    if (!sequencePlaying) return
+    const stop = () => setSequencePlaying(false)
+    window.addEventListener('wheel', stop, { passive: true })
+    window.addEventListener('touchmove', stop, { passive: true })
+    return () => {
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchmove', stop)
+    }
+  }, [sequencePlaying])
+
+  // Keyframe camera-path playback (smoothly pans through pinned keyframes in order)
+  useEffect(() => {
+    if (!keyframePlaying || keyframes.length === 0) return
+    let cancelled = false
+    let timer = 0
+
+    const go = (idx: number) => {
+      if (cancelled) return
+      if (idx >= keyframes.length) {
+        setKeyframePlaying(false)
+        setActiveKeyframeId(null)
+        return
+      }
+      const kf = keyframes[idx]
+      setActiveKeyframeId(kf.id)
+      const targetY = Math.max(0, kf.y - window.innerHeight * 0.42)
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetY, { duration: 1.15 })
+      } else {
+        window.scrollTo({ top: targetY, behavior: 'smooth' })
+      }
+      timer = window.setTimeout(() => go(idx + 1), 1650)
+    }
+
+    go(0)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [keyframePlaying, keyframes])
+
+  const handleStepSection = useCallback(
+    (dir: -1 | 1) => {
+      const idx = TIMELINE_MARKERS.findIndex((m) => m.id === activeSection)
+      const nextIdx = Math.max(0, Math.min(TIMELINE_MARKERS.length - 1, (idx < 0 ? 0 : idx) + dir))
+      const target = document.getElementById(TIMELINE_MARKERS[nextIdx].id)
+      if (!target) return
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset: nextIdx === 0 ? 0 : -44, duration: 0.9 })
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    },
+    [activeSection]
+  )
+
+  const handleDropMarker = useCallback(() => {
+    const id = nextIdRef.current++
+    setBookmarks((prev) => [...prev, { id, fraction: progress, timecode }])
+  }, [progress, timecode])
+
+  // Keyboard shortcuts: Esc or V switches back to normal Select (Cursor) mode
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
+      if (e.key === 'Escape' && !selectedReel && activeTool !== 'select') {
+        setActiveTool('select')
+        setGradeOpen(false)
+        setSequencePlaying(false)
+        setKeyframePlaying(false)
+        setActiveKeyframeId(null)
+      } else if ((e.key === 'v' || e.key === 'V') && !selectedReel && !e.metaKey && !e.ctrlKey) {
+        setActiveTool('select')
+        setGradeOpen(false)
+        setSequencePlaying(false)
+        setKeyframePlaying(false)
+        setActiveKeyframeId(null)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [activeTool, selectedReel])
+
+  // Handle interactive placement clicks when Razor / Keyframe / Type tool is active
+  const handleCanvasClickCapture = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (activeTool !== 'razor' && activeTool !== 'keyframe' && activeTool !== 'type') {
+        return
+      }
+      const target = e.target as HTMLElement | null
+      if (target?.closest('[data-editor-ui="true"]') || target?.closest('header')) {
+        return
+      }
+
+      e.preventDefault()
+      e.stopPropagation()
+
+      const docY = e.pageY
+      const xPct = (e.clientX / window.innerWidth) * 100
+      const id = nextIdRef.current++
+
+      if (activeTool === 'razor') {
+        setRazorFlashKey((k) => k + 1)
+        setCuts((prev) => [...prev, { id, y: docY, timecode }])
+      } else if (activeTool === 'keyframe') {
+        setKeyframes((prev) => [
+          ...prev,
+          {
+            id,
+            xPct,
+            y: docY,
+            label: `KF ${String(prev.length + 1).padStart(2, '0')}`,
+            timecode,
+          },
+        ])
+      } else if (activeTool === 'type') {
+        setTextNotes((prev) => [...prev, { id, xPct, y: docY, text: '', editing: true }])
+      }
+    },
+    [activeTool, timecode]
+  )
+
+  const gradeFilter = buildGradeFilter(grade)
+  const chroma = Math.max(0, Math.min(1, grade.saturation / 100))
+  const hasEdits =
+    cuts.length > 0 ||
+    keyframes.length > 0 ||
+    textNotes.length > 0 ||
+    bookmarks.length > 0 ||
+    cropActive ||
+    audioActive ||
+    gradeFilter !== 'none' ||
+    chroma > 0
+
+  const cursorClass =
+    activeTool === 'razor'
+      ? 'nle-cursor-razor'
+      : activeTool === 'keyframe'
+      ? 'nle-cursor-keyframe'
+      : activeTool === 'type'
+      ? 'nle-cursor-type'
+      : ''
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true)
@@ -464,7 +708,11 @@ export default function App() {
   )
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-[#090909] text-white">
+    <div
+      ref={rootRef}
+      onClickCapture={handleCanvasClickCapture}
+      className={`relative min-h-screen bg-[#090909] text-white ${cursorClass}`}
+    >
       <SlatePreloader onComplete={handlePreloaderComplete} />
 
       <TopChrome
@@ -473,17 +721,44 @@ export default function App() {
         onNavigate={scrollToSection}
       />
 
-      <main>
-        <HeroSection
-          onExploreReels={() => scrollToSection('reels')}
-          clapperArmRef={clapperArmRef}
-        />
-        <AboutSection />
-        <CraftSection />
-        <ReelsShowcase onSelectReel={setSelectedReel} />
-      </main>
+      {/* Grade filter wraps only scrollable content so fixed chrome stays anchored cleanly */}
+      <div
+        className="relative"
+        data-chroma={chroma > 0 ? 'on' : 'off'}
+        style={
+          {
+            '--chroma': String(chroma),
+            ...(gradeFilter !== 'none' ? { filter: gradeFilter, transition: 'filter 0.2s ease' } : {}),
+          } as React.CSSProperties
+        }
+      >
+        <main>
+          <HeroSection
+            onExploreReels={() => scrollToSection('reels')}
+            clapperArmRef={clapperArmRef}
+            activeTool={activeTool}
+            onSelectTool={handleSelectTool}
+          />
+          <AboutSection />
+          <CraftSection />
+          <ReelsShowcase onSelectReel={setSelectedReel} />
+        </main>
 
-      <ContactFooter />
+        <ContactFooter />
+
+        <EditorAnnotations
+          cuts={cuts}
+          keyframes={keyframes}
+          activeKeyframeId={activeKeyframeId}
+          textNotes={textNotes}
+          onRemoveCut={(id) => setCuts((prev) => prev.filter((c) => c.id !== id))}
+          onRemoveKeyframe={(id) => setKeyframes((prev) => prev.filter((k) => k.id !== id))}
+          onUpdateNote={(id, text, editing = false) =>
+            setTextNotes((prev) => prev.map((n) => (n.id === id ? { ...n, text, editing } : n)))
+          }
+          onRemoveNote={(id) => setTextNotes((prev) => prev.filter((n) => n.id !== id))}
+        />
+      </div>
 
       <TimelineScrubber
         progress={progress}
@@ -491,6 +766,52 @@ export default function App() {
         timecode={timecode}
         onScrub={handleScrub}
         onJump={scrollToSection}
+        highlighted={activeTool === 'timeline'}
+        bookmarks={bookmarks}
+      />
+
+      <EditorWorkspaceChrome
+        activeTool={activeTool}
+        onSelectTool={handleSelectTool}
+        hasEdits={hasEdits}
+        onResetAll={handleResetEdits}
+        razorFlashKey={razorFlashKey}
+        cropActive={cropActive}
+        cropPreset={cropPreset}
+        onCropPreset={setCropPreset}
+        onCloseCrop={() => {
+          setCropActive(false)
+          if (activeTool === 'crop') setActiveTool('select')
+        }}
+        showThirds={showThirds}
+        onToggleThirds={() => setShowThirds((s) => !s)}
+        audioActive={audioActive}
+        onStopAudio={() => {
+          setAudioActive(false)
+          if (activeTool === 'audio') setActiveTool('select')
+        }}
+        grade={grade}
+        onChangeGrade={setGrade}
+        gradeOpen={gradeOpen}
+        onCloseGrade={() => {
+          setGradeOpen(false)
+          if (activeTool === 'grade') setActiveTool('select')
+        }}
+        sequencePlaying={sequencePlaying}
+        onToggleSequence={() => setSequencePlaying((p) => !p)}
+        sequenceSpeed={sequenceSpeed}
+        onChangeSpeed={setSequenceSpeed}
+        onPrevSection={() => handleStepSection(-1)}
+        onNextSection={() => handleStepSection(1)}
+        onDropMarker={handleDropMarker}
+        keyframesCount={keyframes.length}
+        keyframePlaying={keyframePlaying}
+        onToggleKeyframePlay={() => setKeyframePlaying((p) => !p)}
+        onClearKeyframes={() => {
+          setKeyframePlaying(false)
+          setActiveKeyframeId(null)
+          setKeyframes([])
+        }}
       />
 
       <ReelModal

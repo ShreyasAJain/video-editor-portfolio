@@ -45,7 +45,7 @@ export const ReelModal: React.FC<ReelModalProps> = ({
         <div className="flex items-center justify-between px-5 py-3 border-b border-white/12 bg-[#0c0c0c]">
           <div className="flex items-center gap-3 text-[11px] font-tc text-white/70">
             <span className="w-2 h-2 rounded-full bg-[#eceae7] rec-dot" />
-            <span>MONITOR · CLIP {reel.index} / 06</span>
+            <span>MONITOR · CLIP {reel.index} / 07</span>
             <span className="hidden sm:inline text-white/30">|</span>
             <span className="hidden sm:inline text-white/55">{reel.format}</span>
           </div>
@@ -105,10 +105,12 @@ export const ReelModal: React.FC<ReelModalProps> = ({
             <div>
               <div className="flex items-center justify-between gap-2 text-[11px] font-tc text-white/55 mb-2">
                 <span>{reel.date}</span>
-                <span className="inline-flex items-center gap-1">
-                  <Heart className="w-3.5 h-3.5 fill-white/70 text-white/70" />
-                  {reel.likes} likes
-                </span>
+                {reel.likes !== undefined && (
+                  <span className="inline-flex items-center gap-1">
+                    <Heart className="w-3.5 h-3.5 fill-white/70 text-white/70" />
+                    {reel.likes} likes
+                  </span>
+                )}
               </div>
               <h3
                 id="reel-modal-title"

@@ -142,25 +142,36 @@
 }
 
 .reel-frame img {
-  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), filter 0.35s ease;
+  filter: grayscale(calc((1 - var(--chroma, 0)) * 100%));
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), filter 0.32s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .reel-frame:hover {
-    border-color: rgba(255, 255, 255, 0.55);
-    box-shadow: 0 32px 68px rgba(0, 0, 0, 0.74);
-  }
-  .reel-frame:hover img {
-    transform: scale(1.045);
-  }
+.phone-reel-thumb img {
+  filter: grayscale(calc((1 - var(--chroma, 0)) * 100%));
+  transition: transform 0.35s ease, filter 0.32s ease;
+}
+
+.reel-frame:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 32px 68px rgba(0, 0, 0, 0.74);
+}
+.reel-frame:hover img {
+  transform: scale(1.045);
+  filter: grayscale(0%);
+}
+.phone-reel-thumb:hover img {
+  filter: grayscale(0%);
 }
 
 .reel-frame[data-active='true'] {
   border-color: rgba(236, 234, 231, 0.88);
   box-shadow: 0 34px 72px rgba(0, 0, 0, 0.82);
 }
-.reel-frame[data-active='true'] img {
+.reel-frame[data-active='true'] img,
+.reel-frame:focus-visible img,
+.phone-reel-thumb:focus-visible img {
   transform: scale(1.04);
+  filter: grayscale(0%);
 }
 
 /* Film corner viewfinder brackets on reel cards */
@@ -281,10 +292,115 @@ html.lenis body {
   to { transform: translateX(-50%); }
 }
 .services-ticker-track {
-  animation: ticker-scroll 26s linear infinite;
+  animation: ticker-scroll 44s linear infinite;
+  will-change: transform;
 }
 .services-ticker-track:hover {
   animation-play-state: paused;
+}
+
+/* Interactive NLE toolbar cursor & keyframe markers */
+.nle-cursor-razor,
+.nle-cursor-razor * {
+  cursor: crosshair !important;
+}
+.nle-cursor-keyframe,
+.nle-cursor-keyframe * {
+  cursor: crosshair !important;
+}
+.nle-cursor-type,
+.nle-cursor-type * {
+  cursor: text !important;
+}
+.nle-cursor-timeline,
+.nle-cursor-timeline * {
+  cursor: ew-resize !important;
+}
+
+@keyframes keyframe-pop {
+  0% { transform: translate(-50%, -50%) scale(0.2) rotate(45deg); opacity: 0; }
+  60% { transform: translate(-50%, -50%) scale(1.18) rotate(45deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(45deg); opacity: 1; }
+}
+.nle-keyframe-marker {
+  animation: keyframe-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nle-bar-bounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes slice-cut-in {
+  0% { transform: scaleX(0); opacity: 1; }
+  35% { transform: scaleX(1); opacity: 0.95; }
+  100% { transform: scaleX(1); opacity: 0.65; }
+}
+.nle-slice-mark {
+  animation: slice-cut-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth cross-fade reveal layers controlled by Color Grade -> Saturation slider */
+.chroma-reveal {
+  opacity: var(--chroma, 0);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Tool logos also reveal official brand color on hover/focus (like reels) */
+.tool-row:hover .chroma-reveal,
+.tool-row:focus-visible .chroma-reveal {
+  opacity: 1;
+}
+
+/* Subtle cinematic color reveal driven by Color Grade -> Saturation slider (0 = monochrome) */
+[data-chroma='on'] #cover {
+  background-image:
+    radial-gradient(
+      circle at 62% 38%,
+      rgba(229, 114, 72, calc(var(--chroma, 0) * 0.28)) 0%,
+      rgba(26, 74, 110, calc(var(--chroma, 0) * 0.38)) 42%,
+      rgba(9, 16, 26, calc(var(--chroma, 0) * 0.65)) 100%
+    ),
+    radial-gradient(circle at 60% 42%, #1b1b1b 0%, #101010 58%, #090909 100%);
+}
+[data-chroma='on'] .hero-script {
+  color: color-mix(in srgb, #f2b866 calc(var(--chroma, 0) * 100%), #ffffff);
+}
+[data-chroma='on'] #about,
+[data-chroma='on'] #craft,
+[data-chroma='on'] footer#contact {
+  background-color: color-mix(in srgb, #f4ebdc calc(var(--chroma, 0) * 100%), #eceae7);
+}
+[data-chroma='on'] .craft-slab {
+  background-color: color-mix(in srgb, #141c27 calc(var(--chroma, 0) * 100%), #111111);
+}
+[data-chroma='on'] #reels {
+  background-color: color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111);
+}
+[data-chroma='on'] #cuts {
+  background-color: color-mix(in srgb, #0c131d calc(var(--chroma, 0) * 100%), #0b0b0b);
+}
+[data-chroma='on'] .portrait-arch {
+  background-color: color-mix(in srgb, #182330 calc(var(--chroma, 0) * 100%), #111111);
+}
+[data-chroma='on'] .hero-sticker circle:first-child {
+  fill: color-mix(in srgb, #f5e6cc calc(var(--chroma, 0) * 100%), #eceae7);
+}
+[data-chroma='on'] #about > div:first-child svg path {
+  fill: color-mix(in srgb, #09101a calc(var(--chroma, 0) * 100%), #111111);
+}
+[data-chroma='on'] #reels > div:first-child svg path {
+  fill: color-mix(in srgb, #f4ebdc calc(var(--chroma, 0) * 100%), #eceae7);
+}
+[data-chroma='on'] footer#contact > div:nth-child(2) svg path {
+  fill: color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111);
+}
+[data-chroma='on'] footer#contact > div:first-child {
+  background-color: color-mix(in srgb, #101822 calc(var(--chroma, 0) * 100%), #111111);
+}
+[data-chroma='on'] .services-ticker-track span.font-display {
+  color: color-mix(in srgb, #1c2736 calc(var(--chroma, 0) * 100%), #111111);
 }
 
 /* Honor reduced motion cleanly */
